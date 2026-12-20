@@ -7,6 +7,7 @@ GitHub Pages で公開している小さなWebアプリ置き場です。
 ## アプリ
 
 - [かずのうちゅう](https://iwa110.github.io/apps/kazu-no-uchuu/) — 大きな数を体感する子ども向けアプリ(PWA)。フォントのライセンスは [kazu-no-uchuu/FONT-LICENSE.txt](kazu-no-uchuu/FONT-LICENSE.txt)
+- [けいさんてつどう](https://iwa110.github.io/apps/keisan-tetsudo/) — 駅を進みながら、暗算のできる範囲を広げる(PWA)。フォントのライセンスは [keisan-tetsudo/FONT-LICENSE-m-plus-rounded-1c.txt](keisan-tetsudo/FONT-LICENSE-m-plus-rounded-1c.txt)
 
 ## ホーム画面への追加(iPhone / iPad)
 
