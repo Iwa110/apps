@@ -1,0 +1,13 @@
+# アプリおきば
+
+GitHub Pages で公開している小さなWebアプリ置き場です。
+
+公開URL: https://iwa110.github.io/apps/
+
+## アプリ
+
+- [かずのうちゅう](https://iwa110.github.io/apps/kazu-no-uchuu/) — 大きな数を体感する子ども向けアプリ(PWA)。フォントのライセンスは [kazu-no-uchuu/FONT-LICENSE.txt](kazu-no-uchuu/FONT-LICENSE.txt)
+
+## ホーム画面への追加(iPhone / iPad)
+
+Safari でアプリのURLを開き、共有ボタンから「ホーム画面に追加」を選びます。追加後、電波がある状態でアイコンから一度開くと、以後はオフラインでも使えます。
