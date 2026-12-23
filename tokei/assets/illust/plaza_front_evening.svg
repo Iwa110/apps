@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><path d="M0 640 Q500 560 900 640 T1600 620 V900 H0 z" fill="#a8804a"/>
+<!-- clock tower: the clock on top always shows the time; the wide base is the room where the two live -->
+<g transform="translate(800,0)">
+<rect x="-80" y="300" width="160" height="200" fill="#f1d9b0"/>
+<path d="M-100 305 L0 200 L100 305 z" fill="#c9553f"/>
+<circle cx="0" cy="390" r="62" fill="#fffaf0" stroke="#e0a84a" stroke-width="10"/>
+<rect x="-1.5" y="334" width="3" height="0" fill="#c9a878" transform="rotate(0 0 390)"/><rect x="-1.5" y="334" width="3" height="6" fill="#c9a878" transform="rotate(30 0 390)"/><rect x="-1.5" y="334" width="3" height="6" fill="#c9a878" transform="rotate(60 0 390)"/><rect x="-1.5" y="334" width="3" height="0" fill="#c9a878" transform="rotate(90 0 390)"/><rect x="-1.5" y="334" width="3" height="6" fill="#c9a878" transform="rotate(120 0 390)"/><rect x="-1.5" y="334" width="3" height="6" fill="#c9a878" transform="rotate(150 0 390)"/><rect x="-1.5" y="334" width="3" height="0" fill="#c9a878" transform="rotate(180 0 390)"/><rect x="-1.5" y="334" width="3" height="6" fill="#c9a878" transform="rotate(210 0 390)"/><rect x="-1.5" y="334" width="3" height="6" fill="#c9a878" transform="rotate(240 0 390)"/><rect x="-1.5" y="334" width="3" height="0" fill="#c9a878" transform="rotate(270 0 390)"/><rect x="-1.5" y="334" width="3" height="6" fill="#c9a878" transform="rotate(300 0 390)"/><rect x="-1.5" y="334" width="3" height="6" fill="#c9a878" transform="rotate(330 0 390)"/>
+<text x="0" y="352" text-anchor="middle" font-size="20" font-weight="bold" fill="#5a4a3a" font-family="sans-serif">12</text><text x="40" y="397" text-anchor="middle" font-size="20" font-weight="bold" fill="#5a4a3a" font-family="sans-serif">3</text><text x="0" y="442" text-anchor="middle" font-size="20" font-weight="bold" fill="#5a4a3a" font-family="sans-serif">6</text><text x="-40" y="397" text-anchor="middle" font-size="20" font-weight="bold" fill="#5a4a3a" font-family="sans-serif">9</text>
+<rect x="-250" y="500" width="500" height="270" fill="#f1d9b0"/>
+<path d="M-280 510 L-230 470 H230 L280 510 z" fill="#c9553f"/>
+<rect x="196" y="680" width="40" height="90" rx="20" fill="#8a5a3a"/>
+</g>
+<path d="M500 900 Q800 720 1100 900 z" fill="#e3b98a"/>
+</svg>

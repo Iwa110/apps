@@ -1,0 +1,40 @@
+/* C11 いまの じかん あわせ（js/screens/now_time_screen.js）。大きさと場所は画面の JS が決める。 */
+.now-time svg.nt-clock { height: auto; z-index: 1; }
+.now-time svg.nt-sample { height: auto; z-index: 1; }
+.now-time .nt-text { z-index: 3; margin: 0; text-align: center; color: #3A3A3A; pointer-events: none; }
+.now-time .nt-msg { margin: 0; font-weight: bold; line-height: 1.4; }
+.now-time .nt-note { margin: 8px 0 0; font-weight: bold; line-height: 1.4; }
+
+/* A#102 おうちの とけいは どれ？（家ボタンの下、ヒントの上） */
+.nt-chooser {
+  position: absolute; inset: 0; z-index: 5; background: #FFF3DC;
+  display: flex; align-items: center; justify-content: center; overflow-y: auto;
+}
+.nt-chooser-inner {
+  box-sizing: border-box; width: 100%;
+  padding: calc(var(--safe-t, 0px) + 64px) 16px calc(var(--safe-b, 0px) + 16px);
+  display: flex; flex-direction: column; align-items: center;
+}
+.nt-chooser-q { margin: 0 0 16px; font-size: 30px; font-weight: bold; color: #3A3A3A; text-align: center; }
+.nt-choices { display: flex; flex-wrap: wrap; justify-content: center; }
+.nt-choice {
+  box-sizing: border-box; width: 170px; height: 190px; margin: 10px; padding: 0;
+  border: none; border-radius: 24px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; touch-action: manipulation; color: #3A3A3A;
+}
+.nt-choice:focus-visible { outline: 4px solid #5B8DEF; outline-offset: 4px; }
+.nt-choice-art { width: 150px; height: 110px; display: flex; align-items: center; justify-content: center; }
+svg.clock.nt-choice-clock { width: 100px; height: 100px; pointer-events: none; }
+.nt-choice-digital {
+  padding: 10px 14px; border-radius: 12px; background: #34407A; color: #9FF2B0;
+  font-size: 40px; font-weight: bold; line-height: 1;
+}
+.nt-choice-word { margin-top: 8px; font-size: 22px; font-weight: bold; white-space: nowrap; }
+@media (max-height: 500px) {
+  .nt-chooser-inner { padding-top: calc(var(--safe-t, 0px) + 12px); }
+  .nt-chooser-q { font-size: 24px; margin-bottom: 4px; }
+  .nt-choice { height: 160px; width: 166px; margin: 6px; }
+  .nt-choice-word { font-size: 20px; }
+  .nt-choice-art { height: 90px; width: 130px; }
+}

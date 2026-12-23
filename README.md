@@ -10,6 +10,7 @@ GitHub Pages で公開している小さなWebアプリ置き場です。
 - [けいさんてつどう](https://iwa110.github.io/apps/keisan-tetsudo/) — 駅を進みながら、暗算のできる範囲を広げる(PWA)。フォントのライセンスは [keisan-tetsudo/FONT-LICENSE-m-plus-rounded-1c.txt](keisan-tetsudo/FONT-LICENSE-m-plus-rounded-1c.txt)
 - [47のちず](https://iwa110.github.io/apps/chizu-47/) — パズルとカードで都道府県を覚える(PWA)。フォントのライセンスは [chizu-47/FONT-LICENSE-m-plus-rounded-1c.txt](chizu-47/FONT-LICENSE-m-plus-rounded-1c.txt)、写真の撮影者と利用条件はアプリ内の「おとなの方へ」に記載
 - [かたちのくに](https://iwa110.github.io/apps/katachi/) — かたちあわせ・つみきかぞえ・つみきづくりで図形と空間をあそぶ(4〜6歳)
+- [とけい](https://iwa110.github.io/apps/tokei/) — とけいの読み方に、遊びながら親しむ(4〜6歳)。声・音楽・効果音は [tokei/README.md](tokei/README.md) のとおり、アプリの中で鳴らすためだけに置いているので取り出して使わないでください
 
 ## ホーム画面への追加(iPhone / iPad)
 

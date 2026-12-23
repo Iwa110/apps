@@ -1,0 +1,141 @@
+/* 第4章のあそび（えほん・あさ？よる？・うちの じかんわり）と、たなの「えほん」の見返し。 */
+
+/* 舞台いっぱいの箱。中を Flutter 版の Column のように並べる。 */
+.stage > .c4-body {
+  inset: 0; display: flex; flex-direction: column; align-items: stretch; box-sizing: border-box;
+  padding: 0 0 8px;
+}
+.c4-body.tall { padding-bottom: 100px; } /* 縦長：右下のヒント・左下の「つぎへ」の高さを空ける */
+.c4-ink { color: #4A3B2A; }
+
+.c4-title {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 24px 64px 8px; flex: none;
+}
+.c4-body.wide .c4-title { padding-top: 12px; }
+.c4-body.tall .c4-title, .c4-body.tall .c4-msg { padding: 64px 16px 8px; } /* 縦長：左上の家ボタンの下から */
+.c4-title .kid { font-size: 30px; font-weight: bold; color: #4A3B2A; line-height: 1.3; }
+.c4-title svg { flex: none; }
+.c4-msg { padding: 24px 64px 8px; font-size: 30px; font-weight: bold; color: #4A3B2A; line-height: 1.35; flex: none; }
+.c4-body.wide .c4-msg { padding-top: 12px; }
+.c4-sub { padding-top: 12px; font-size: 20px; color: #4A3B2A; flex: none; }
+
+.c4-dots { display: flex; justify-content: center; flex: none; }
+.c4-dot { width: 18px; height: 18px; margin: 6px; border-radius: 50%; background: #D8D2C6; }
+.c4-dot.on { background: #F08AA6; }
+.c4-dot.now { background: #F7C98A; }
+
+.c4-hintline { padding: 4px 64px; font-size: 20px; color: #6A5A4A; flex: none; min-height: 0; }
+.c4-hintline:empty { display: none; }
+
+/* FittedBox(scaleDown) の外の箱と中身。 */
+.c4-fit { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.c4-fit > .c4-fit-inner { flex: none; transform-origin: center center; }
+
+/* 場面の絵のカード（えほん）。 */
+.c4-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; max-width: 600px; }
+.c4-body.tall .c4-cards { width: calc(100vw - 32px); }
+.c4-body.wide .c4-cards { max-width: none; flex-wrap: nowrap; }
+.c4-scene {
+  width: 170px; box-sizing: border-box; padding: 10px; border-radius: 16px; border: 4px solid #E0A84A;
+  background: #fff; display: flex; flex-direction: column; align-items: center; font: inherit;
+}
+button.c4-scene { cursor: pointer; }
+.c4-scene .art { width: 140px; height: 110px; object-fit: contain; display: block; }
+.c4-scene .kid { margin-top: 6px; font-size: 22px; font-weight: bold; color: #4A3B2A; }
+
+/* えほん：カードと時計を並べる（縦長は上下、横長は左右）。 */
+.c4-split { flex: 1 1 0; min-height: 0; display: flex; }
+.c4-body.tall .c4-split { flex-direction: column; }
+.c4-split > .c4-fit, .c4-split > .c4-left { flex: 2 1 0; }
+.c4-left { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.c4-left > .c4-fit { flex: 1 1 0; }
+.c4-split > .c4-slot { flex: 3 1 0; min-width: 0; min-height: 0; }
+.c4-time { font-size: 28px; font-weight: bold; color: #4A3B2A; flex: none; padding-top: 4px; }
+.c4-actions { display: flex; justify-content: center; align-items: center; gap: 24px; padding: 12px 16px 8px; flex: none; }
+.c4-back { width: 64px; height: 64px; border: none; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+.c4-filled {
+  min-width: 160px; min-height: 64px; border: none; border-radius: 32px; background: #6750A4; color: #fff;
+  font-size: 22px; padding: 0 24px; cursor: pointer; font-family: inherit;
+}
+
+/* A#76 できた */
+.c4-done {
+  min-width: 200px; height: 84px; padding: 0 24px; border: none; border-radius: 42px; background: #6DBE7A; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 14px; cursor: pointer; font-family: inherit; flex: none;
+}
+.c4-done:disabled { background: #BFE0C4; cursor: default; }
+.c4-done-ring { width: 48px; height: 48px; border-radius: 50%; border: 7px solid #fff; box-sizing: border-box; flex: none; }
+.c4-done-label { font-size: 30px; font-weight: bold; }
+
+/* 時計（舞台の上に置く）。 */
+.stage > svg.clock.c4-clock { z-index: 2; }
+
+/* えほんのページ（css/ending.css の .ehon-page）を まん中に。入らなければ横にすべらせる。 */
+.c4-book { flex: 1 1 0; min-height: 0; display: flex; align-items: center; align-items: safe center; overflow: hidden; }
+.c4-book.column { justify-content: safe center; }
+.c4-book .ehon-pages { margin-top: 0; width: 100%; box-sizing: border-box; max-height: 100%; }
+.c4-book .ehon-pages > :first-child { margin-left: auto; }
+/* 縦長で横に並べると入らない幅（スマホ）では、上から下へ並べる（Flutter 版は横にすべらせていた）。 */
+.c4-book.column { justify-content: center; }
+.c4-book.column .ehon-pages { flex-direction: column; width: auto; overflow: visible; max-height: none; padding: 0; }
+.c4-book.column .ehon-pages > * { margin-left: 8px; margin-right: 8px; }
+.c4-book.column .ehon-arrow { transform: rotate(90deg); line-height: 1; }
+.c4-book .ehon-pages > :last-child { margin-right: auto; }
+
+/* あさ？ よる？ */
+.dn-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 32px; }
+.dn-card {
+  width: 230px; box-sizing: border-box; padding: 12px; border-radius: 18px; border: 4px solid #E0A84A;
+  background: #FFF9E8; display: flex; flex-direction: column; align-items: center; cursor: pointer; font: inherit;
+  transition: opacity 0.2s;
+}
+.dn-card.night { background: #34407A; }
+.dn-card.plain { background: #fff; }
+.dn-card.right { border: 8px solid #6DBE7A; padding: 8px; }
+.dn-card.glow { border: 8px solid #F7B23B; padding: 8px; }
+.dn-card.wrong { opacity: 0.45; }
+.dn-card .art { width: 180px; height: 120px; object-fit: contain; display: block; }
+.dn-card .practice-clock { margin-top: 8px; display: block; }
+.dn-card .kid { margin-top: 6px; font-size: 20px; font-weight: bold; color: #4A3B2A; }
+.dn-card.night.colored .kid { color: #fff; }
+.dn-lap { width: 360px; box-sizing: border-box; padding: 20px; border-radius: 24px; display: flex; flex-direction: column; align-items: center; }
+.dn-lap .practice-clock { margin-top: 8px; display: block; }
+.dn-lap .kid { margin-top: 12px; font-size: 32px; font-weight: bold; color: #4A3B2A; }
+.dn-lap.dark .kid { color: #fff; }
+.dn-count { flex: none; align-self: center; text-align: center; font-size: 18px; color: #8A7A66; padding: 6px 0 10px; }
+.c4-msg.blank { visibility: hidden; }
+
+/* うちの じかんわり：絵と時計（縦長は上下、横長は左右）。横長では文と絵と「できた」を左に、時計を右に。 */
+.hs-main { flex: 1 1 0; min-height: 0; display: flex; }
+.c4-body.tall .hs-main { flex-direction: column; }
+.hs-left { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.c4-body.tall .hs-left { flex: 1.3 1 0; } /* 縦長：時計を大きく（指で回すので。Flutter 版は 2:3） */
+.c4-body.wide .hs-left { flex: 1 1 0; }
+.hs-main > .c4-slot { flex: 3 1 0; min-width: 0; min-height: 0; }
+.c4-body.wide .hs-main > .c4-slot { flex: 1 1 0; }
+.hs-pic { flex: 1 1 0; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hs-pic .art { width: 220px; height: 180px; max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.3s; }
+.hs-pic.praise .art { transform: scale(1.25); }
+.hs-bottom { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 12px 16px 8px; flex: none; }
+.c4-body.wide .c4-msg.hs-msg { padding: 12px 8px 4px 76px; font-size: 24px; }
+.c4-body.wide .c4-sub { padding-left: 76px; padding-top: 10px; }
+
+/* たなの「えほん」の見返し */
+.ehon-view { position: fixed; inset: 0; background: #FFF4E2; display: flex; flex-direction: column; overflow: hidden;
+  padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l); box-sizing: border-box; }
+.ehon-view .corner-home { position: fixed; }
+.ehon-view .c4-title { padding: 24px 64px 8px; }
+.ehon-view .c4-book { padding-bottom: 16px; }
+@media (orientation: portrait) { .ehon-view .c4-title { padding: 88px 16px 8px; } } /* 右上のすみの時計の下から */
+/* 縦長のスマホ：文を小さめ、絵を低くして、指で回す時計を大きく（試遊：時計が小さかった） */
+.c4-body.tall.hs-body { padding-bottom: 0; }
+.c4-body.tall .c4-msg.hs-msg { font-size: 22px; padding: 64px 16px 4px; }
+.c4-body.tall .hs-left { flex: 0 0 auto; }
+.c4-body.tall .hs-pic { flex: none; height: clamp(72px, 12vh - 14px, 160px); }
+.c4-body.tall .hs-pic .art { height: 100%; }
+.c4-body.tall .hs-left .c4-dots { padding: 2px 0; }
+/* 「できた」はヒント（右下）の左、同じ高さ。章の「つぎへ」と同じ場所なので、終わったら消す。 */
+.c4-body.tall .hs-bottom { flex: 0 0 auto; height: calc(var(--safe-b) + 108px); box-sizing: border-box;
+  justify-content: flex-start; align-items: center; padding: 0 160px calc(var(--safe-b) + 8px) 16px; }
+@media (max-width: 400px) { .c4-body.tall .hs-bottom .c4-done { padding-left: 18px; padding-right: 18px; } .c4-body.tall .hs-bottom .c4-done-label { font-size: 26px; } }

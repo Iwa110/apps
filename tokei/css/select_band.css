@@ -1,0 +1,27 @@
+/* C2 本棚の帯（ひろば・ずかん・えほん・いまは なんじ？）。lib/home/chapter_select_screen.dart の _band。
+   縦は下の帯、横は右の帯。本はその残りの場所でだけスクロールし、帯とは重ならない。 */
+.select-screen.has-band { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.select-books { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex;
+  padding: calc(var(--safe-t) + 72px) calc(var(--safe-r) + 16px) 24px calc(var(--safe-l) + 16px); }
+.select-books > .shelf { margin: auto; }
+.select-band { flex: none; background: #EFD3A6; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px;
+  padding: 16px calc(var(--safe-r) + 16px) calc(var(--safe-b) + 16px) calc(var(--safe-l) + 16px); }
+.band-btn { display: inline-flex; align-items: center; gap: 8px; border: none; border-radius: 999px; color: #FFFFFF;
+  padding: 14px 20px; font-size: 22px; font-weight: bold; line-height: 1.2; white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
+.band-btn svg { flex: none; display: block; }
+.band-btn:active { transform: scale(0.97); }
+.band-label { color: #FFFFFF; }
+
+@media (orientation: landscape) {
+  .select-screen.has-band { flex-direction: row; }
+  .select-books { padding: calc(var(--safe-t) + 72px) 16px calc(var(--safe-b) + 24px) calc(var(--safe-l) + 16px); }
+  .select-band { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 12px;
+    overflow-y: auto; padding: calc(var(--safe-t) + 16px + 64px) calc(var(--safe-r) + 16px) calc(var(--safe-b) + 16px) 16px; }
+}
+
+/* 幅のせまい縦の画面：Flutter の大きさのままだと帯が3段になり本の場所が減るので、すきまを少しつめて2段にする。 */
+@media (orientation: portrait) and (max-width: 420px) {
+  .select-band { gap: 12px; padding-left: calc(var(--safe-l) + 12px); padding-right: calc(var(--safe-r) + 12px); }
+  .band-btn { padding: 14px 16px; }
+}

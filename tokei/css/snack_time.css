@@ -1,0 +1,52 @@
+/* 第3章あそび③ おやつの じかん（js/screens/snack_time_screen.js）。大きさと場所は画面の JS が決める。 */
+.snack-time .st-plate { pointer-events: none; overflow: visible; z-index: 1; }
+.snack-time .st-cookie { z-index: 1; }
+.snack-time svg.st-clock { height: auto; pointer-events: none; }
+
+/* デジタルの札。色・うすさは JS が決める。 */
+.snack-time .st-card {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 3px solid #D8C3A0;
+  background: #fff;
+  color: #3A3A3A;
+  z-index: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.snack-time .st-card:focus { outline: none; }
+.snack-time .st-card:focus-visible { outline: 3px solid #5B8DEF; outline-offset: 4px; }
+.snack-time .st-card-text { font-weight: bold; line-height: 1; pointer-events: none; }
+
+/* 全問おわったあとの画面（five_stairs_screen.js の finishPanel）。文字（.stage-msg、z-index 3）はこの上に出る。 */
+.snack-time .ch3-finish { inset: 0; background: #FFF1E0; z-index: 2; }
+.snack-time .ch3-finish > * { position: absolute; }
+.snack-time .ch3-stamp { display: block; }
+.snack-time .ch3-cleared { margin: 0; font-weight: bold; color: #3A3A3A; line-height: 1.5; text-align: center; }
+.snack-time .ch3-cleared .cleared-item { display: inline-block; white-space: nowrap; margin: 0 0.5em; }
+.snack-time .ch3-restart {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: #5B8DEF;
+  color: #fff;
+  font-weight: bold;
+  line-height: 1;
+  z-index: 4;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.snack-time .ch3-restart .kid { color: inherit; }
+.snack-time .ch3-restart:focus-visible { outline: 3px solid #3A3A3A; outline-offset: 4px; }

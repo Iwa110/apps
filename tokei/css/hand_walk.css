@@ -1,0 +1,18 @@
+/* 第2章あそび① はりの おさんぽ（js/screens/hand_walk_screen.js）だけの見た目 */
+.hand-walk .hw-layer { pointer-events: none; overflow: visible; }
+.hand-walk .hw-sky { z-index: 0; }
+.hand-walk .hw-clock { z-index: 1; }
+.hand-walk .hw-trail { z-index: 2; }
+.hand-walk .hw-fx { z-index: 4; }
+/* 終わりの画面：時計の上をおおい、さわれないようにする */
+.hand-walk .hw-finish { z-index: 5; pointer-events: auto; }
+.hand-walk .hw-cleared { z-index: 6; font-weight: bold; color: #3A3A3A; word-spacing: 0.5em; }
+
+.hand-walk .hw-restart {
+  z-index: 6;
+  min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 0.6em; border: none;
+  background: #5B8DEF; color: #FFFFFF; font-weight: bold; line-height: 1;
+}
+.hand-walk .hw-restart:focus-visible { outline: 4px solid #3A3A3A; outline-offset: 4px; }

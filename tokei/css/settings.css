@@ -1,0 +1,208 @@
+/* 保護者の画面（P2 ミッション・P5 設定・P7 このアプリについて・クレジット）と C0 ごほうび・ミニゲームのごほうび。
+   js/parent/parent_ui.js の ensureSettingsCss で1回だけ読む。 */
+
+/* ---- 保護者の画面の枠 ---- */
+.parent {
+  min-height: 100dvh; background: #F3F1EC; color: #2A2A2A; box-sizing: border-box;
+  padding: 0 var(--safe-r) var(--safe-b) var(--safe-l);
+  font-size: 16px; line-height: 1.55;
+  -webkit-user-select: text; user-select: text;
+}
+.parent-bar {
+  position: sticky; top: 0; z-index: 5; background: #F3F1EC;
+  display: flex; align-items: center; gap: 4px; min-height: 56px;
+  padding: var(--safe-t) 8px 0 4px; box-sizing: border-box;
+}
+.parent-bar:empty { display: none; }
+.parent-bar:empty + .parent-body { padding-top: calc(var(--safe-t) + 16px); }
+.parent-title { margin: 0 0 0 4px; font-size: 20px; font-weight: bold; }
+.parent-close {
+  min-height: 44px; min-width: 44px; padding: 0 12px 0 6px; border: none; border-radius: 22px; background: transparent;
+  display: inline-flex; align-items: center; gap: 2px; font-size: 16px; color: #3A3A3A;
+}
+.parent-close span[aria-hidden] { font-size: 30px; line-height: 1; margin-top: -3px; }
+.parent-close:active { background: rgba(0, 0, 0, 0.06); }
+.parent-body { margin: 0 auto; padding: 16px 16px 48px; box-sizing: border-box; }
+.parent-head { margin: 8px 0 4px; font-weight: bold; line-height: 1.4; }
+.parent-note { margin: 0 0 4px; font-size: 15px; color: #555555; display: block; }
+.parent-note.pre { white-space: pre-line; }
+.parent-divider { border: none; border-top: 1px solid #D9D4CB; margin: 16px 0; }
+.parent-label { margin-bottom: 4px; }
+.parent-block { padding: 8px 0; }
+.parent-ok { color: #3A7A4A; margin: 8px 0 0; }
+.parent button { font-family: inherit; }
+.parent :focus-visible { outline: 3px solid #5B8DEF; outline-offset: 2px; }
+
+/* 切りかえの行 */
+.parent-switch {
+  display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 0; cursor: pointer; position: relative;
+}
+.parent-switch-text { flex: 1; display: flex; flex-direction: column; }
+.parent-switch-title { font-size: 16px; }
+.parent-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.parent-switch-knob {
+  flex: none; width: 52px; height: 32px; border-radius: 16px; background: #E2DDD5; border: 2px solid #79747E;
+  box-sizing: border-box; position: relative; transition: background 0.15s;
+}
+.parent-switch-knob::after {
+  content: ''; position: absolute; left: 6px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #79747E;
+  transition: left 0.15s, width 0.15s, height 0.15s, top 0.15s;
+}
+.parent-switch input:checked + .parent-switch-knob { background: #6750A4; border-color: #6750A4; }
+.parent-switch input:checked + .parent-switch-knob::after { left: 22px; top: 2px; width: 24px; height: 24px; background: #fff; }
+.parent-switch input:focus-visible + .parent-switch-knob { outline: 3px solid #5B8DEF; outline-offset: 2px; }
+
+/* いくつかから1つ */
+.parent-seg { display: flex; flex-wrap: wrap; border: 1px solid #79747E; border-radius: 22px; overflow: hidden; margin-top: 6px; }
+.parent-seg-btn {
+  flex: 1 1 0; min-width: 6em; min-height: 44px; border: none; border-left: 1px solid #79747E; background: transparent;
+  font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 8px;
+}
+.parent-seg-btn:first-child { border-left: none; }
+.parent-seg-btn.on { background: #E8DEF8; font-weight: bold; }
+.parent-seg-check { display: none; }
+.parent-seg-btn.on .parent-seg-check { display: inline; }
+
+/* ボタン */
+.parent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.parent-btn {
+  min-height: 44px; padding: 0 18px; border-radius: 22px; font-size: 16px; background: transparent; color: #6750A4;
+  border: 1px solid #79747E; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  box-sizing: border-box;
+}
+.parent-btn.text { border-color: transparent; padding: 0 12px; }
+.parent-btn.filled { background: #6750A4; color: #fff; border-color: #6750A4; }
+.parent-btn.filled.danger { background: #B3261E; border-color: #B3261E; }
+.parent-btn.big { width: 100%; min-height: 64px; font-size: 22px; font-weight: bold; border-radius: 32px; }
+.parent-btn:active { filter: brightness(0.93); }
+.parent-btn.link::after { content: '↗'; margin-left: 4px; font-size: 14px; }
+
+/* 選ぶ */
+.parent-select-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 48px; }
+.parent-select { min-height: 44px; font-size: 16px; padding: 0 8px; border-radius: 8px; border: 1px solid #79747E; background: #fff; color: inherit; }
+
+/* 書き出し・読み込み */
+.parent-text {
+  width: 100%; box-sizing: border-box; font-size: 13px; font-family: ui-monospace, Menlo, monospace; padding: 8px;
+  border: 1px solid #79747E; border-radius: 8px; background: #fff; resize: vertical;
+  -webkit-user-select: text; user-select: text;
+}
+.parent-file { display: none; }
+.selectable { -webkit-user-select: text; user-select: text; }
+
+/* 確かめの窓 */
+.parent-dialog-back {
+  position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center;
+  padding: 24px; box-sizing: border-box;
+}
+.parent-dialog {
+  background: #FFFBFE; border-radius: 24px; padding: 24px 20px 12px; max-width: 420px; width: 100%; box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); max-height: 100%; overflow-y: auto;
+}
+.parent-dialog-msg { margin: 0 4px 16px; font-size: 16px; white-space: pre-line; line-height: 1.6; color: #2A2A2A; }
+.parent-dialog-row { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+
+/* 知らせ */
+.parent-toast {
+  position: fixed; left: 50%; bottom: calc(var(--safe-b) + 24px); transform: translateX(-50%); z-index: 60;
+  background: #322F35; color: #F5EFF7; padding: 12px 20px; border-radius: 8px; font-size: 15px; max-width: calc(100% - 48px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- P2 ミッション ---- */
+.p2-title { font-size: 24px; margin: 8px 0 4px; line-height: 1.4; }
+.p2-list { display: flex; flex-direction: column; gap: 8px; margin: 16px 0 8px; }
+.p2-mission {
+  display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px 16px; border-radius: 12px;
+  border: none; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); min-height: 56px; color: inherit; font-size: 18px; line-height: 1.5;
+}
+.p2-mission:active { filter: brightness(0.96); }
+.p2-mission-top { display: flex; gap: 12px; align-items: baseline; }
+.p2-weight { flex: none; font-weight: bold; min-width: 3.5em; }
+.p2-text { flex: 1; }
+.p2-zukan { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.p2-told-head { font-size: 22px; margin: 8px 0 16px; }
+.p2-told-text { font-size: 28px; font-weight: bold; margin: 0 0 12px; line-height: 1.5; }
+.p2-told-ask { font-size: 16px; margin: 0 0 32px; }
+@media (max-width: 360px) {
+  .p2-mission-top { flex-direction: column; gap: 2px; }
+}
+
+/* ---- P7 このアプリについて ---- */
+.about-section { margin-bottom: 20px; }
+.about-line { margin: 0; font-size: 15px; line-height: 1.6; padding-left: 1em; text-indent: -1em; }
+.about-url { margin-bottom: 12px; }
+.about-addr { margin: 0; font-size: 15px; word-break: break-all; }
+.about-credits {
+  width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between;
+  border: none; border-top: 1px solid #D9D4CB; background: transparent; font-size: 16px; padding: 0 4px; margin-top: 8px; color: inherit;
+}
+.about-chev { font-size: 28px; color: #555; }
+
+/* ---- クレジット ---- */
+.credits .parent-body { display: flex; justify-content: center; }
+.credits-list { text-align: center; padding: 24px 0; }
+.credits-item { margin-bottom: 24px; }
+.credits-head { font-size: 18px; margin: 0 0 8px; }
+.credits-name { font-size: 22px; margin: 0; }
+
+/* ---- C0 ごほうび・ミニゲームのごほうび（子どもの画面） ---- */
+.reward-screen {
+  position: fixed; inset: 0; background: #FFF1C9; overflow-y: auto; display: flex; color: #3A3A3A;
+  padding: calc(var(--safe-t) + 24px) calc(var(--safe-r) + 24px) calc(var(--safe-b) + 24px) calc(var(--safe-l) + 24px);
+  box-sizing: border-box;
+}
+.reward-inner { display: flex; flex-direction: column; align-items: center; margin: auto; width: 100%; max-width: 600px; }
+.reward-big { font-size: 32px; font-weight: bold; }
+.reward-praise { margin-top: 8px; font-size: 22px; font-weight: bold; }
+.reward-stamps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.reward-self { margin-top: 32px; font-size: 26px; font-weight: bold; }
+.reward-big + .reward-self, .reward-inner > .reward-self:first-child { margin-top: 0; }
+.reward-plaza {
+  position: relative; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; margin-top: 12px;
+  border-radius: 16px; overflow: hidden;
+}
+.reward-next, .mini-btn {
+  border: none; border-radius: 999px; color: #fff; font-size: 26px; font-weight: bold; min-height: 64px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+.reward-next { margin-top: 32px; background: #6750A4; padding: 18px 40px; }
+.mini-stamp { margin-top: 16px; }
+.mini-pals { display: flex; }
+.mini-pal { width: 96px; height: 96px; object-fit: contain; }
+.mini-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; margin-top: 16px; }
+.mini-chip { background: #fff; border: 1px solid #E2D6C2; border-radius: 8px; padding: 6px 14px; font-size: 20px; font-weight: bold; }
+.mini-zukan-row { margin-top: 20px; font-size: 22px; }
+.mini-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; margin-top: 32px; }
+.mini-btn { padding: 16px 32px; }
+.mini-btn.again { background: #5B8DEF; }
+.mini-btn.done { background: #6DBE7A; }
+@media (max-height: 520px) {
+  .reward-screen { padding-top: calc(var(--safe-t) + 12px); padding-bottom: calc(var(--safe-b) + 12px); }
+  .reward-big { font-size: 26px; }
+  .reward-self { margin-top: 12px; font-size: 22px; }
+  .reward-plaza { max-width: min(560px, calc((100dvh - 200px) * 16 / 9)); }
+  .reward-next, .mini-buttons { margin-top: 14px; }
+  .reward-next, .mini-btn { padding: 10px 32px; min-height: 52px; }
+  .mini-stamp svg { width: 64px; height: 64px; }
+  .mini-pal { width: 72px; height: 72px; }
+}
+/* 横の低い画面：ひろばの絵を右に置き、「つぎへ」まで1画面に収める */
+@media (max-height: 520px) and (orientation: landscape) {
+  .reward-screen:not(.mini-reward) .reward-inner.has-plaza {
+    max-width: 900px; display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 24px; align-items: center;
+    grid-auto-flow: dense;
+  }
+  .reward-inner.has-plaza > * { grid-column: 1; }
+  .reward-inner.has-plaza > .reward-plaza { grid-column: 2; grid-row: 1 / span 8; max-width: none; margin-top: 0; align-self: center; }
+  .reward-inner.has-plaza > .reward-next { justify-self: center; }
+  .reward-inner.has-plaza > .reward-self { margin-top: 12px; }
+  .mini-reward .reward-inner { max-width: 900px; }
+  /* 新しい ずかん があるときは、ずかんと ボタンを右に置いて1画面に収める */
+  .mini-reward .reward-inner.has-zukan {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: center; justify-items: center;
+  }
+  .mini-reward .reward-inner.has-zukan > * { grid-column: 1; }
+  .mini-reward .reward-inner.has-zukan > .mini-zukan-row { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; align-self: end; }
+  .mini-reward .reward-inner.has-zukan > .mini-buttons { grid-column: 2; grid-row: 4; }
+}

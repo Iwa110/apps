@@ -1,0 +1,31 @@
+/* どの じこく？・まえの おさらい（js/screens/which_time_screen.js）だけの見た目 */
+.which-time .wt-clock { z-index: 1; }
+
+/* 札：白い角丸の札。まちがえた札はうすく、正解の札は金色 */
+.which-time .wt-card {
+  z-index: 3;
+  box-sizing: border-box;
+  min-width: 44px; min-height: 44px;
+  padding: 0; margin: 0;
+  background: #FFFFFF; border: 3px solid #D8C3A0;
+  color: #3A3A3A; font-weight: bold; line-height: 1;
+  overflow: visible;
+}
+.which-time .wt-card.right { background: #FFD34D; }
+.which-time .wt-card.dim { opacity: 0.4; }
+.which-time .wt-card:focus-visible { outline: 4px solid #5B8DEF; outline-offset: 4px; }
+.which-time .wt-card > * { position: absolute; pointer-events: none; }
+.which-time .wt-digital {
+  left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  text-align: center; white-space: nowrap;
+}
+.which-time .wt-art, .which-time .wt-word { display: none; }
+.which-time .wt-card.scene .wt-digital { display: none; }
+.which-time .wt-card.scene .wt-art { display: block; object-fit: contain; }
+.which-time .wt-card.scene .wt-word {
+  display: block; transform: translateY(-50%);
+  text-align: center; line-height: 1;
+}
+
+/* ミニゲームの ごほうび画面は、家ボタン・ヒントより上に出す */
+.which-time-reward { z-index: 20; }

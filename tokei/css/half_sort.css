@@ -1,0 +1,61 @@
+/* 第2章あそび③ 「〜じ」と「〜じはん」の しわけ（js/screens/half_sort_screen.js）。大きさと場所は画面の JS が決める。 */
+
+.half-sort svg.hs-clock { pointer-events: none; height: auto; }
+
+/* おさら。中の絵と文字はタップを通す。 */
+.half-sort .hs-plate {
+  box-sizing: border-box;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border-style: solid;
+  border-color: #D9B98A;
+  background: #FFFFFF;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  min-width: 44px;
+  min-height: 44px;
+}
+.half-sort .hs-plate:focus { outline: none; }
+.half-sort .hs-plate:focus-visible { outline: 3px solid #5B8DEF; outline-offset: 4px; }
+.half-sort .hs-plate > * { position: absolute; pointer-events: none; }
+.half-sort .hs-pile { inset: 0; }
+.half-sort .hs-pile > * { position: absolute; }
+.half-sort .hs-pizza { display: block; }
+.half-sort .hs-plate-label {
+  transform: translateY(-50%);
+  font-weight: bold;
+  color: #3A3A3A;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ヒント段階2で正しいおさらのまわりを光らせる。 */
+.half-sort .hs-glow { pointer-events: none; display: none; z-index: 0; }
+
+/* 全問おわったあとの画面。文字（.stage-msg、z-index 3）はこの上に出る。 */
+.half-sort .hs-finish { inset: 0; background: #FFF3E0; z-index: 2; }
+.half-sort .hs-finish > * { position: absolute; }
+.half-sort .hs-stamp { display: block; }
+
+.half-sort .hs-restart {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: #5B8DEF;
+  color: #fff;
+  font-weight: bold;
+  line-height: 1;
+  z-index: 4;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.half-sort .hs-restart .kid { color: inherit; }
+.half-sort .hs-restart:focus-visible { outline: 3px solid #3A3A3A; outline-offset: 4px; }

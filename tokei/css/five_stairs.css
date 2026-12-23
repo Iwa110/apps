@@ -1,0 +1,30 @@
+/* 第3章あそび① 5とびの かいだん（js/screens/five_stairs_screen.js）。大きさと場所は画面の JS が決める。 */
+.five-stairs .fs-stairs { pointer-events: none; overflow: visible; z-index: 1; }
+.five-stairs .fs-komugi { z-index: 1; }
+.five-stairs svg.fs-clock { height: auto; }
+
+/* 全問おわったあとの画面（five_stairs_screen.js の finishPanel）。文字（.stage-msg、z-index 3）はこの上に出る。 */
+.five-stairs .ch3-finish { inset: 0; background: #E6EEF8; z-index: 2; }
+.five-stairs .ch3-finish > * { position: absolute; }
+.five-stairs .ch3-stamp { display: block; }
+.five-stairs .ch3-cleared { margin: 0; font-weight: bold; color: #3A3A3A; line-height: 1.5; text-align: center; }
+.five-stairs .ch3-cleared .cleared-item { display: inline-block; white-space: nowrap; margin: 0 0.5em; }
+.five-stairs .ch3-restart {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: #5B8DEF;
+  color: #fff;
+  font-weight: bold;
+  line-height: 1;
+  z-index: 4;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.five-stairs .ch3-restart .kid { color: inherit; }
+.five-stairs .ch3-restart:focus-visible { outline: 3px solid #3A3A3A; outline-offset: 4px; }
